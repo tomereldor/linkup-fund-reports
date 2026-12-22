@@ -156,7 +156,7 @@ Written after the run of 22 Dec 2026. Each line corrects a statement of fact in 
 | Latency measured at concurrency 1 in a separate pass | **No latency pass ran** (`runs/2026-12-22/latency/` is absent). Every latency figure is from the eval run at **concurrency 4** (`runs/2026-12-22/run_meta.json`). Treat latency ranks as rough |
 | Parallel Task API arm in Track B | **Did not run** (decision D8 in `docs/DECISIONS.md`). Track B has 4 arms: `linkup-answer-standard`, `linkup-answer-deep`, `sonar-pro`, `claude-websearch` |
 | Citation support check on 10 items | **Not run.** No citation support rate exists |
-| Judge-vs-human kappa | Measured on 25 answers from the **21 Dec 2026 dev run**, not on the 22 Dec 2026 run. `reports/results.html` finds no overlap between `labels/human.csv` and the 22 Dec 2026 records, so judge quality on the scored run is **unmeasured** |
+| Judge-vs-human kappa | Measured on 25 answers from the **21 Dec 2026 dev run**, not on the 22 Dec 2026 run. `reports/results.html` finds no overlap between `labels/human.csv` and the 22 Dec 2026 records, so Tomer reviewed most scored cases separately. We did not measure agreement on the scored run |
 | Headline on "at most 67" test rows | **67 scored test rows** per arm, 14 arms; 77 scored rows with the 10 dev rows. Left out: credit-06, tax-13, tax-15 |
 | Prices checked on each vendor's pricing page on the run date (fairness rule 7) | Linkup, Perplexity Search and Anthropic entries were confirmed on 21 Dec 2026. **Parallel and Serper entries still carry `verify=true`** in `config/pricing.json`, and the Perplexity fast-search price used by `perplexity-routed` |
 

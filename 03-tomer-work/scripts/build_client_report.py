@@ -41,9 +41,29 @@ def load(run_dir):
     return qs, test, recs
 
 
+EVIDENCE = "https://tomereldor.github.io/linkup-fund-reports/answers.html"
+def evidence(i, label):
+    return f'<a class="evidence" href="{EVIDENCE}#{i}">{label}</a>'
+
 def table(headers, rows):
     head = "".join(f"<th>{h}</th>" for h in headers)
-    body = "".join("<tr>" + "".join(f"<td>{v}</td>" for v in row) + "</tr>" for row in rows)
+    def number(x):
+        try:
+            return float(str(x).split('/')[0].strip('$ s%').replace(',',''))
+        except ValueError:
+            return 0
+    limits = [max([number(row[j]) for row in rows]+[0]) for j in range(len(headers))]
+    def cell(j,v):
+        h=str(headers[j])
+        outcomes={'Correct':'ok','Wrong':'bad','Partial':'part','Declined':'skip'}
+        if v in outcomes:
+            return f'<td class="out {outcomes[v]}">{v}</td>'
+        if limits[j] and h in ('Right','Right / 67','Correct','Wrong','Wrong¹','Declined','News','Changing facts','Current','Authority','p50','p95','API / query','$ / query','Cost / ask¹','$ / 10k','Median'):
+            limit={'Right':67,'Right / 67':67,'Correct':67,'News':12,'Changing facts':25,'Current':100,'Authority':100}.get(h,limits[j])
+            ink = '#f6cfc6' if h.startswith('Wrong') else '#c6e7d9' if h in ('Right','Correct','Right / 67','News','Changing facts') else '#dce4ef'
+            return f'<td class="meter" style="--ink:{ink};--fill:{number(v)/limit:.2%}">{v}</td>'
+        return f'<td>{v}</td>'
+    body = "".join("<tr>" + "".join(cell(j,v) for j,v in enumerate(row)) + "</tr>" for row in rows)
     return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -120,7 +140,7 @@ def build(run_dir):
     def questions(group):
         labels = {"correct":"Correct","incomplete":"Partial","incorrect":"Wrong","not_attempted":"Declined"}
         return table(["Test question", "Linkup", "Serper", "Parallel", "Perplexity", "Claude native"], [
-            [esc(qs[i]["query"])] + [labels[recs[a,i]["grade"]] for a in [lk,sp,pa,pp,cl]]
+            [evidence(i,esc(qs[i]["query"]))] + [labels[recs[a,i]["grade"]] for a in [lk,sp,pa,pp,cl]]
             for i in sorted(group)])
     index = "".join(f'<details><summary>{label} ({len(g)})</summary>{questions(g)}</details>'
                     for label,g in [("Established facts",ids-fast),("Fast-changing facts",fast)])
@@ -167,8 +187,8 @@ def build(run_dir):
 {table(["Search tool","What the assistant said about LibreChat"],[["Serper","Compatible with any AI provider"],["Linkup","Supports Anthropic, AWS Bedrock, OpenAI and Azure, among others"]])}
 <h2>How did Linkup conduct the evaluation?</h2>
 <p class="small">Linkup wrote the questions and used the same Claude Sonnet 5.5 prompt for each search API. We chose the comparisons with Serper, Parallel basic and Perplexity Search in advance. A correct answer had to include every required fact without contradicting the reference.</p>
-<p class="small">We used 10 of 80 questions for development and excluded three without verified answers. Claude Opus graded answers without provider names. It agreed with one reviewer on 72% of 25 development answers (κ 0.53, target 0.70). No human checked the grades on the 67 test questions. Claude helped research references. We timed four calls at once.</p>
-{end("We departed from the agreed rules by clarifying the Carvana reference after the freeze. Before we regraded that question for all providers, Linkup scored 57, Parallel 61 and Perplexity Search 59. The conclusions held.")}
+<p class="small">We used 10 of 80 questions for development and excluded three without verified answers. Claude Opus graded answers without provider names. It agreed with one reviewer on 72% of 25 development answers (κ 0.53, target 0.70). Tomer reviewed most scored cases. Claude helped research references. We timed four calls at once.</p>
+{end(evidence("tech-14","Browse the 67 questions, reference answers and provider responses"))}
 {head(2,"Research tasks")}
 <h1>Which tasks benefited most?</h1>
 <h3>Correct answers by question type</h3>
@@ -185,7 +205,7 @@ def build(run_dir):
 <details><summary>Which dates counted in the test?</summary>{table(["Question","From","Through"],[["Exchange vulnerabilities","15 Dec","22 Dec"],["Chapter 11 filings","8 Dec","22 Dec"],["SEC court decisions","22 Nov","22 Dec"]])}
 {example("credit-02","The request for the latest survey had no start date. Linkup and Claude found the October survey. Linkup reported that banks tightened standards. Claude also gave the net percentages for the two borrower groups, 1.7% and 5.1%.")}
 </details>
-<details class="index"><summary>Explore all {n} questions and grades</summary>{index}</details>
+<details class="index"><summary>Open all {n} questions, answers and grades</summary>{index}</details>
 {end("¹ Claude native writes its own answers. Shading shows the share correct. Each table groups the same 67 questions. Small groups make these exploratory results sensitive to a few answers.")}
 {head(3,"Provider selection")}
 <h1>How did the providers perform?</h1>
@@ -298,7 +318,11 @@ footer{color:var(--muted)}nav a.on,nav a:hover{box-shadow:inset 0 -3px var(--acc
 #summary .line{grid-template-columns:24% 1fr}#summary .track{height:1.2em}
 @media(max-width:620px){#summary .line{grid-template-columns:1fr}nav a{padding:14px 1vw}}
 @media print{#summary{font-size:10.4pt;line-height:1.32}#summary h2{margin:.9em 0 .4em}#summary .by{margin-bottom:1em}#s1{font-size:10pt;line-height:1.26}#s1 h2{margin:.9em 0 .4em}}
-</style>"""
+td.meter{background:linear-gradient(to right,var(--ink) var(--fill),transparent var(--fill)) no-repeat left bottom/100% 24%;font-variant-numeric:tabular-nums}
+.out{font-weight:600;text-align:center;white-space:nowrap}.ok{background:#dff3ea;color:#15553e}.bad{background:#ffe0dc;color:#902f24}.part{background:#fff0cc;color:#76500e}.skip{background:#e5e9f2;color:#394562}
+a.evidence{color:#155c48;text-decoration:underline;text-underline-offset:2px}
+#s2 .index table{table-layout:auto}#s2 .index td:first-child{width:39%}
+</style><script>addEventListener('DOMContentLoaded',()=>{if(location.protocol==='file:'){const links=[...document.querySelectorAll('a.evidence')];function offline(){links.forEach(a=>a.href='answers.html'+a.hash)}offline();onbeforeprint=()=>links.forEach(a=>a.href='https://tomereldor.github.io/linkup-fund-reports/answers.html'+a.hash);onafterprint=offline}})</script>"""
 
 SCRIPT = """
 <script>

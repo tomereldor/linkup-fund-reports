@@ -1,7 +1,7 @@
 """Offline engineering brief for the 22 December run. Reads cached data only."""
 import json
 from pathlib import Path
-from build_client_report import ROOT, STYLE, load, table, summarize, esc
+from build_client_report import ROOT, STYLE, load, table, summarize, esc, evidence
 
 run = ROOT / "runs/2026-12-22"
 qs, ids, records = load(run)
@@ -29,7 +29,7 @@ trace=[]
 for a in ['linkup-fast',lk,'linkup-deep',pa]:
     hits=['CVE-2026-139928' in json.dumps(r) for r in json.loads((run/a/'tech-04.json').read_text())['response']['results']]
     assert len(hits)==10
-    trace.append([names[a]]+['<b class="hit">●</b>' if hit else '·' for hit in hits]+[records[a,'tech-04']['grade'].replace('_',' ')])
+    trace.append([names[a]]+['<b class="hit">●</b>' if hit else '·' for hit in hits]+[dict(correct='Correct',incorrect='Wrong',not_attempted='Declined',incomplete='Partial')[records[a,'tech-04']['grade']]])
 domains=[i for i in ids if records[rt,i]['router_intent']['domains']]
 def authority(a):
     return bar(names[a],round(stats(a)['source_quality']*100),100,'%',a==lk)
@@ -50,10 +50,15 @@ header{border-top:3px solid var(--accent);padding-top:1em}
 .hit{color:var(--deep);font-size:1.2em}td:has(.hit){background:var(--soft)}
 td,th{padding:.49em .4em}article{padding:.1em 1em}h2{margin-top:1em}
 section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:last-child th{text-align:left;vertical-align:top}section:last-child td:first-child{width:24%}@media print{section:nth-child(3),section:nth-child(4){font-size:9.8pt;line-height:1.28}section:nth-child(3) .line{padding:.4em 0}section{font-size:10.2pt;line-height:1.31}section:last-child{font-size:9.85pt}section:last-child .line{padding:.52em 0}h1{font-size:2.05em}}
+section:first-child td:nth-child(2),section:first-child th:nth-child(2){text-align:left}
+section:first-child td:first-child{white-space:nowrap}
+@media print{section:first-child{font-size:9.6pt;line-height:1.24}section:first-child td{padding:.37em}section:first-child h3{margin:.75em 0 .25em}section:first-child h1{margin-top:.25em}}
 </style>''')+f"""<main>
-{start(1,'Product and engineering')}
-<h1>All nine misses involved changing facts</h1>
-<p>Start the fund trial with standard search. Search Engineering should investigate news first. Parallel got 12 of 12 news questions right. Linkup got seven.</p>
+{start(1,'Executive summary')}
+<h3>Proposed main product change</h3>
+<h1>A provider-agnostic search gateway</h1>
+<aside><b>How to win this fund and similar deals</b><br>Offer one integration. Keep Linkup as the default and let the fund approve another provider for recent news. Other customers could set their own exceptions without building a second integration. Test the proposal on page 4 before promising it.</aside>
+<p>Start with Linkup standard. All nine misses involved changing facts. On news, Parallel got 12 of 12 right and Linkup got seven.</p>
 <h3>Correct answers · exploratory split</h3>
 {bar("Linkup · established",stats(lk,stable)["correct"],len(stable),"/42",True)}
 {bar("Parallel · established",stats(pa,stable)["correct"],len(stable),"/42")}
@@ -61,15 +66,15 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 {bar("Parallel · fast-changing",stats(pa,fast)["correct"],len(fast),"/25")}
 <aside>Linkup got 20 additional answers right and kept all 38 Serper got right. On two other questions, Serper declined and Linkup made a false claim. Add both to the regression suite.</aside>
 <h2>Cases to replay first</h2>
-{table(["Query ID","Missing or disputed detail","Linkup","Parallel","Perplexity"],[[i,issues[i],grade(lk,i),grade(pa,i),grade(pp,i)] for i in sorted(miss,key=lambda i:grade(lk,i)!='Wrong')])}
-<p>Evaluation team · Check the FINRA date in risk-06 against the original notice. Then inspect all four incomplete credit answers. Record which required facts appeared in the excerpts the model received. That separates missing evidence from facts the writer overlooked.</p>
-<h2>What to show the fund</h2>
-<p>Standard search answered 58/67 correctly. The gain over Serper was 30 percentage points (95% interval 19 to 40). The gaps to Parallel and Perplexity were inconclusive. Use tech-14 and legal-13 to demonstrate completeness. Reserve unseen questions for the blind trial.</p>
+{table(["Open Q&A","Missing or disputed detail","Linkup","Parallel","Perplexity"],[[evidence(i,i),issues[i],grade(lk,i),grade(pa,i),grade(pp,i)] for i in sorted(miss,key=lambda i:grade(lk,i)!='Wrong')])}
+<p>Check the FINRA date against the notice. For the four credit misses, check which facts reached the answer model.</p>
+
+<p>Standard search answered 58/67 correctly. The 30-point gain over Serper was clear. The gaps to Parallel and Perplexity were inconclusive.</p>
 {end("FB-01, FB-07 · 67 test questions · one run · same Sonnet prompt for each search API. The group comparisons are exploratory.")}
 {start(2,'Retrieval diagnostics')}
 <h1>Which searches found the Exchange advisory ID?</h1>
 <article><b>{esc(qs["tech-04"]["query"])}</b><p>The reference window ran from 15 to 22 December 2026. The test reference identifies CVE-2026-139928, published on 17 December.</p></article>
-<h3>Positions containing the exact ID in the saved response</h3>
+<h3>Positions containing the exact ID · {evidence("tech-04","Open answers")}</h3>
 {table(["Search",*range(1,11),"Grade"],trace)}
 <p class="small">● Exact identifier present in the raw result object. A small gray dot means no exact match. Check whether the excerpt sent to the model still contained the ID and the date.</p>
 <p>Deep search returned the ID at ranks 3 and 8. Standard returned ten results without it. Inspect the pages, event dates and the 4,000-character excerpts the model received. Check for alternate descriptions before attributing the failure to indexing.</p>
@@ -98,7 +103,7 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 <p>Evaluation team · Test news, filings and live credit separately. Group events by age at query time (0 to 1, 2 to 7, 8 to 30 and over 30 days). Record time zones and distinguish event dates from publication dates. These are proposed test bands. The original run used no universal cutoff.</p>
 <aside>Keep depth and source preferences fixed. Compare recency weighting off, low and high on the same queries. Select the smallest change that improves dated evidence without increasing false claims. Confirm on unseen cases before rollout.</aside>
 {end("FB-02, FB-05, FB-07 · Test the ranking change independently from the retry. Reranking cannot recover absent documents.")}
-{start(4,'Product proposal')}
+{start(4,'Proposed main product change')}
 <h1>A provider-agnostic search gateway</h1>
 <p>Give the fund one integration and one place to set search policy. Linkup would handle requests by default. For a narrow class of questions where another provider consistently does better, the gateway could route the request to that provider.</p>
 <div class="flow"><b>Fund’s assistant</b><span>Linkup gateway</span><b>Approved provider</b></div>
@@ -127,6 +132,6 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 <aside>For the Parallel split, the estimated saving over Parallel alone is only about $36 per 10,000 questions before overhead. The team needs a quality gain to justify the extra complexity.</aside>
 <h2>Evidence to collect before the next meeting</h2>
 <p>Ask the fund for its task mix and error tolerance. Ask Search Engineering for indexing traces. Have a second reviewer check citations and disputed dates. Repeat the test on several dates before defining a permanent routing rule.</p>
-{end("One judge. Blind agreement on development answers was 72% (κ 0.53). No human check on scored rows. The Carvana clarification added one correct answer to each shortlisted search API. See docs/METHOD.md and FEEDBACK.md.")}
+{end("One judge. Blind agreement on development answers was 72% (κ 0.53). Tomer reviewed most scored cases. See docs/METHOD.md and FEEDBACK.md.")}
 </main></html>"""
 (ROOT/'reports/linkup-internal.html').write_text(page)

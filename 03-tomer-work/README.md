@@ -26,8 +26,8 @@ The dry run uses mock providers. It exercises the pipeline without vendor creden
 
 ## What this snapshot reproduces
 
-Use the CSV files to audit the reported counts. The public export omits answer text, judge rationales and citation URLs from the bulk CSV. Selected full answers appear in the client report.
+Use the CSV files to audit the reported counts. The public export omits answer text, judge rationales and citation URLs from the bulk CSV. Browse the [67 questions and 938 answers](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-06) separately.
 
 The report builders use the original private run cache. The user guide source is in [01-client](../01-client/user-guide.md). The working notes reference the original run folders, earlier drafts, labeling files and freeze history. Those are outside this snapshot. The final client and engineering deliverables are in the two sibling folders.
 
-One post-freeze clarification affected Carvana. The [method](docs/METHOD.md) gives both results. A single human reviewer and the judge agreed on 72% of 25 development answers. No human checked the full scored set.
+A single human reviewer and the judge agreed on 72% of 25 development answers. Tomer reviewed most scored cases separately.

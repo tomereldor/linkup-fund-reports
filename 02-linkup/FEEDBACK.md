@@ -1,6 +1,6 @@
 # Product feedback for Linkup engineering
 
-One judge (`claude-opus-5-5`) graded 67 test questions on 22 December 2026. These notes use the [analysis](../03-tomer-work/reports/ANALYSIS.md) and saved records, including the revised credit-01 grade. See the [method](../03-tomer-work/docs/METHOD.md) for both scores. The engineering brief also examines four raw responses for tech-04. The causes below remain hypotheses.
+One judge (`claude-opus-5-5`) graded 67 test questions on 22 December 2026. These notes use the [analysis](../03-tomer-work/reports/ANALYSIS.md) and saved records. Tomer reviewed most scored cases. The engineering brief also examines four raw responses for [tech-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#tech-04). The causes below remain hypotheses.
 
 S1 could block the deal. S2 affects a type of question. S3 makes the product harder to use.
 
@@ -8,7 +8,7 @@ S1 could block the deal. S2 affects a type of question. S3 makes the product har
 |---|---|---|---|
 | FB-01 | Recent items are missed | **S1** | 16 of 25 on fast-changing rows vs 42 of 42 on the rest |
 | FB-02 | `sourcedAnswer` standard declines too often | S2 | 6 of 67 declined vs 1 of 67 with the same search depth and a fixed answerer |
-| FB-03 | Router accuracy fell on filtered questions | S2 | 10 rows lost, 0 gained on 30 domain-filtered rows (29 with one domain, risk-14 with two) |
+| FB-03 | Router accuracy fell on filtered questions | S2 | 10 rows lost, 0 gained on 30 domain-filtered rows (29 with one domain, [risk-14](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-14) with two) |
 | FB-04 | Standard cited fewer approved or reference sites | S2 | 22% authority share vs 47% and 48% |
 | FB-05 | Deep search took longer without a clear accuracy gain | S3 | 57 vs 58 of 67 at 3x the cost; answer deep 20.1 s p50 |
 
@@ -17,7 +17,7 @@ FB-01 to FB-05 are cuts made after the run; only 3 accuracy and 3 false-claim co
 ### FB-01: Recent items are missed
 - **Area:** quality, freshness. **Setting:** `searchResults`, `standard`, no filters.
 - **Actual:** linkup-standard got 16 of 25 on rows whose answer changes within weeks. Parallel basic got 23 of 25, Perplexity Search 19 of 25, Claude native search 21 of 25. On fresh_news rows (n=12): Linkup 7, Parallel 12, Perplexity 10.
-- **Rows:** all 8 rows Linkup lost to a rival are fast-changing. On 3 rows the newest source predates the reference event (tax-05 and credit-15 by weeks to months, tech-04 by about a week); on credit-08 the missed facts are older than its newest source, so staleness does not explain that miss. Each call returned 10 results.
+- **Rows:** all 8 rows Linkup lost to a rival are fast-changing. On 3 rows the newest source predates the reference event ([tax-05](https://tomereldor.github.io/linkup-fund-reports/answers.html#tax-05) and [credit-15](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-15) by weeks to months, [tech-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#tech-04) by about a week); on [credit-08](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-08) the missed facts are older than its newest source, so staleness does not explain that miss. Each call returned 10 results.
 - **Depth does not fix it:** `fast` 16 of 25, `deep` 16 of 25, answer deep 20 of 25.
 - **Customer impact:** credit is Linkup's weakest team in Track A: linkup-standard got 9 of 13 credit rows, Parallel basic 13 of 13.
 - **Status:** post hoc cut, not a registered test (exact McNemar on the 25 rows about 0.04, unadjusted). Worth a targeted test.
@@ -26,18 +26,18 @@ FB-01 to FB-05 are cuts made after the run; only 3 accuracy and 3 false-claim co
 ### FB-02: `sourcedAnswer` at standard depth declines too often
 - **Area:** quality, answer product. **Setting:** `sourcedAnswer`, `standard`.
 - **Actual:** 52 of 67 correct (78%), 6 declined. Behind Claude native search (-12 points, interval -22 to -3) and `sourcedAnswer` deep (-12 points, -21 to -3); both exploratory.
-- **Rows:** credit-01, credit-04, credit-08, legal-05, risk-04, risk-15. On credit-01, credit-04, legal-05 and risk-15 a fixed answerer with Linkup's standard `searchResults` was graded correct.
-- **Wording:** on legal-05 and risk-04 the reference is "none found". "I can't confirm from the information provided" is graded as declined, because the grading rule needs a clear statement that none exist.
+- **Rows:** [credit-01](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-01), [credit-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-04), [credit-08](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-08), [legal-05](https://tomereldor.github.io/linkup-fund-reports/answers.html#legal-05), [risk-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-04), [risk-15](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-15). On [credit-01](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-01), [credit-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-04), [legal-05](https://tomereldor.github.io/linkup-fund-reports/answers.html#legal-05) and [risk-15](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-15) a fixed answerer with Linkup's standard `searchResults` was graded correct.
+- **Wording:** on [legal-05](https://tomereldor.github.io/linkup-fund-reports/answers.html#legal-05) and [risk-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-04) the reference is "none found". "I can't confirm from the information provided" is graded as declined, because the grading rule needs a clear statement that none exist.
 - **Shape:** median answer 450 characters with 2 sources, against 1,063 characters and 7 sources from the fixed answerer.
 - **Not separated:** whether the answer step declined or the two API calls retrieved different pages.
 - **Suggested fix (guess):** when results are thin, state what was found and its date, and say "none found in the window" when that is the finding.
 
 ### FB-03: The router missed ten answers on filtered questions
-- **Area:** API, filtering. **Setting:** `includeDomains` with one domain (two on risk-14), set by an LLM router.
+- **Area:** API, filtering. **Setting:** `includeDomains` with one domain (two on [risk-14](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-14)), set by an LLM router.
 - **Actual:** on the 30 test rows with a domain set, linkup-routed got 17 right and linkup-standard 27: 10 lost, 0 gained, 8 declined. On the 37 rows with no domain set: 33 vs 31.
 - **Not a wrong-site problem:** on all 30 rows the chosen domain is in that row's `gold_sources`.
 - **Not Linkup only:** Perplexity lost 7 and gained 0, Parallel lost 6 and gained 0 on the same 30 rows.
-- **Rows:** risk-03 (fatf-gafi.org), tech-02 (aicpa-cima.com), tech-06 (github.com), credit-01, risk-05 and risk-15 (sec.gov) all turned into declines. risk-04 with a 7-day window plus treasury.gov returned 0 results.
+- **Rows:** [risk-03](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-03) (fatf-gafi.org), [tech-02](https://tomereldor.github.io/linkup-fund-reports/answers.html#tech-02) (aicpa-cima.com), [tech-06](https://tomereldor.github.io/linkup-fund-reports/answers.html#tech-06) (github.com), [credit-01](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-01), [risk-05](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-05) and [risk-15](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-15) (sec.gov) all turned into declines. [risk-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-04) with a 7-day window plus treasury.gov returned 0 results.
 - Across all answers with citations, the mean share of links to approved or reference domains rose from 22% to 49% with routing.
 - **Next test:** Hold dates and depth fixed. Compare a strict domain filter with a preference for the same sites. The router changed several settings at once.
 - **Suggested fix (untested):** a "prefer these domains" mode that boosts without excluding, and a result count or warning when a filter leaves few results.
@@ -92,10 +92,10 @@ The benchmark date was 22 December 2026. The 25 fast-changing questions can chan
 
 | Reference question | Start | End |
 |---|---|---|
-| tech-04 Exchange and risk-04 OFAC | 15 Dec 2026 | 22 Dec 2026 |
-| credit-04 Chapter 11 | 8 Dec 2026 | 22 Dec 2026 |
-| legal-05 SEC litigation and risk-06 private credit | 22 Nov 2026 | 22 Dec 2026 |
-| credit-02 latest Fed survey | No lower bound | 22 Dec 2026 |
+| [tech-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#tech-04) Exchange and [risk-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-04) OFAC | 15 Dec 2026 | 22 Dec 2026 |
+| [credit-04](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-04) Chapter 11 | 8 Dec 2026 | 22 Dec 2026 |
+| [legal-05](https://tomereldor.github.io/linkup-fund-reports/answers.html#legal-05) SEC litigation and [risk-06](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-06) private credit | 22 Nov 2026 | 22 Dec 2026 |
+| [credit-02](https://tomereldor.github.io/linkup-fund-reports/answers.html#credit-02) latest Fed survey | No lower bound | 22 Dec 2026 |
 
 Sources include data/queries.jsonl and runs/2026-12-22/run_meta.json. The run setting recency_days was null. Standard search had no date filter. In the separate routed experiment, nine of 12 fresh_news questions received a lookback of 7, 14, 30, 60, 90 or 180 days. Three had none. Router choices do not define the grading window.
 

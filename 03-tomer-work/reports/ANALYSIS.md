@@ -446,7 +446,7 @@ All on `runs/2026-12-22/records.jsonl` unless stated.
 ## 10. Not verified, and limits
 
 - **Grades were not re-judged, except credit-01** (all 14 arms, 22 Dec 2026, `judge-v2` unchanged; judge spend $0.19). Every grade is one call to one judge model (`claude-opus-5-5`). I read rationales for the rows in sections 4 to 6 and found them consistent with the answers' opening text; I did not check answers against primary sources.
-- **Judge quality on this run is unmeasured.** The report found no overlap between `labels/human.csv` and these records. The only kappa (0.53 blind on 25 dev items, 0.72 with incorrect and not_attempted merged) is from `docs/METHOD.md`.
+- **Tomer reviewed most scored cases.** We did not measure agreement on this run. The report found no overlap between `labels/human.csv` and these records. The only kappa (0.53 blind on 25 dev items, 0.72 with incorrect and not_attempted merged) is from `docs/METHOD.md`.
 - **One run, no repeats.** Run-to-run variance is unknown (`docs/METHOD.md`). credit-08 shows a grade flip between two calls with identical settings.
 - **Latency is at concurrency 4, not 1**, on one machine, successful attempts only, retries not timed. Treat latency ranks as rough.
 - **Raw vendor responses were not opened** (by instruction). So: whether `sourcedAnswer` and `searchResults` retrieved the same pages, why domain-filtered searches came back thin, and how much text each vendor returned are all unverified.

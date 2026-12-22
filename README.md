@@ -19,3 +19,5 @@ The same model answered **58 of 67** questions correctly with Linkup standard an
 Parallel basic scored 62 and Perplexity Search scored 60. The planned tests found no clear difference between Linkup and either rival. All nine Linkup misses were on questions about fast-changing facts. The trial should test how often those questions occur at the fund.
 
 Both reports are public. The [evaluation notes](03-tomer-work/) explain which results you can reproduce from these files.
+
+[Explore the 67 questions and provider answers](https://tomereldor.github.io/linkup-fund-reports/answers.html#risk-06). Select a question, then open a provider to see its answer and grade.

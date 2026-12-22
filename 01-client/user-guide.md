@@ -13,7 +13,7 @@ Use **Standard** for research across documents. Ask for a date and a direct sour
 | Tax | What was the 2026 annual gift tax exclusion? Link to the IRS announcement and quote the amount. |
 | Risk | Which Russia-related designations did OFAC publish between 15 and 22 December 2026? Give dates and links to the notices. |
 | HR | What must a New York State job posting include about pay? Cite the state guidance and list exceptions. |
-| Credit | From Carvana’s latest public 10-Q, report total debt, the reporting date and the note number. Explain how the figure treats leases. |
+| Credit | From an issuer’s latest public 10-Q, report total debt, the reporting date and the note number. Explain how the figure treats leases. |
 
 ## When the date matters
 
