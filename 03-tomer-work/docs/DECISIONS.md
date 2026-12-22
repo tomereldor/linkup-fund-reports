@@ -1,8 +1,8 @@
-# Decisions
+# Planning decisions before the evaluation
 
-How to use: work proceeds on the **default**. To change one, tell the orchestrator the number and the option ("D3: B"). Rows are open to change until the `eval-freeze` tag. Odds are judgment.
+These notes record the choices open before the `eval-freeze` tag. The odds reflect judgment. See [the method](METHOD.md) for what actually ran.
 
-## Needs Tomer (work stops at this point)
+## Decisions that needed Tomer’s approval
 
 | # | What | Blocks | Status |
 |---|---|---|---|

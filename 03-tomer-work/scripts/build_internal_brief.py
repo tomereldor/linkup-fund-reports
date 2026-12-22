@@ -20,7 +20,7 @@ logo=(ROOT/'scripts/assets/linkup-wordmark.svg').read_text()
 def start(page,topic):
     return f'<section><header>{logo} Internal · {topic}<span>22 DEC 2026　 0{page}</span></header>'
 def end(note):
-    return f'<footer>Internal only　 /　 {note}</footer></section>'
+    return f'<footer>Linkup engineering　 /　 {note}</footer></section>'
 def measures(a,name):
     s=stats(a)
     return [name,s["correct"],s["incorrect"],s["not_attempted"],f'{s["p50_latency_ms"]/1000:.1f}s',f'{s["p95_latency_ms"]/1000:.1f}s',f'${s["usd_per_query"]:.4f}']
@@ -53,7 +53,7 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 </style>''')+f"""<main>
 {start(1,'Product and engineering')}
 <h1>All nine misses involved changing facts</h1>
-<p>Start the fund trial with standard search. Ask Search Engineering to investigate news first. Five of the seven extra correct answers Parallel had on changing facts came from news.</p>
+<p>Start the fund trial with standard search. Search Engineering should investigate news first. Parallel got 12 of 12 news questions right. Linkup got seven.</p>
 <h3>Correct answers · exploratory split</h3>
 {bar("Linkup · established",stats(lk,stable)["correct"],len(stable),"/42",True)}
 {bar("Parallel · established",stats(pa,stable)["correct"],len(stable),"/42")}
@@ -63,15 +63,15 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 <h2>Cases to replay first</h2>
 {table(["Query ID","Missing or disputed detail","Linkup","Parallel","Perplexity"],[[i,issues[i],grade(lk,i),grade(pa,i),grade(pp,i)] for i in sorted(miss,key=lambda i:grade(lk,i)!='Wrong')])}
 <p>Evaluation team · Check the FINRA date in risk-06 against the original notice. Then inspect all four incomplete credit answers. Record which required facts appeared in the excerpts the model received. That separates missing evidence from facts the writer overlooked.</p>
-<h2>What the account team can defend</h2>
-<p>Standard search answered 58/67 correctly. The registered gain over Serper was 30 percentage points (95% interval 19 to 40). The gaps to Parallel and Perplexity were inconclusive. Use tech-14 and legal-13 to demonstrate completeness. Reserve unseen questions for the blind trial.</p>
+<h2>What to show the fund</h2>
+<p>Standard search answered 58/67 correctly. The gain over Serper was 30 percentage points (95% interval 19 to 40). The gaps to Parallel and Perplexity were inconclusive. Use tech-14 and legal-13 to demonstrate completeness. Reserve unseen questions for the blind trial.</p>
 {end("FB-01, FB-07 · 67 test questions · one run · same Sonnet prompt for each search API. The group comparisons are exploratory.")}
 {start(2,'Retrieval diagnostics')}
-<h1>Where did the evidence disappear?</h1>
+<h1>Which searches found the Exchange advisory ID?</h1>
 <article><b>{esc(qs["tech-04"]["query"])}</b><p>The reference window ran from 15 to 22 December 2026. The test reference identifies CVE-2026-139928, published on 17 December.</p></article>
 <h3>Positions containing the exact ID in the saved response</h3>
 {table(["Search",*range(1,11),"Grade"],trace)}
-<p class="small">● Exact identifier present in the raw result object. A small gray dot means no exact match. A match does not establish that the answer model saw enough evidence after truncation.</p>
+<p class="small">● Exact identifier present in the raw result object. A small gray dot means no exact match. Check whether the excerpt sent to the model still contained the ID and the date.</p>
 <p>Deep search returned the ID at ranks 3 and 8. Standard returned ten results without it. Inspect the pages, event dates and the 4,000-character excerpts the model received. Check for alternate descriptions before attributing the failure to indexing.</p>
 <h2>Test source ranking separately</h2>
 <h3>Mean share of citations on approved or reference domains</h3>
@@ -84,11 +84,11 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 {start(3,'Experiment plan')}
 <h1>When is a second search worth it?</h1>
 {table(["Linkup setting","Right","Wrong","Declined","p50","p95","$ / query"],[measures(a,names[a]) for a in ['linkup-fast',lk,'linkup-deep',rt,'linkup-answer-standard','linkup-answer-deep']])}
-<p class="small">67 questions per setting. Times include answer generation at concurrency four. The last two settings use Linkup’s own writer. Standard and deep search each answered 16 of 25 fast-changing questions correctly.</p>
+<p class="small">67 questions per setting. We ran four requests at a time and included answer generation in the timings. The last two settings use Linkup’s own writer. Standard and deep search each answered 16 of 25 fast-changing questions correctly.</p>
 <h2>Proposed tests in priority order</h2>
 <div class="line"><b>01 · Search</b> Test a deep retry when a recent-event answer lacks dated evidence. Compare with standard on unseen requests. Count recovered answers and new errors. Include both calls in cost and p95.</div>
-<div class="line"><b>02 · Answers</b> Review the six standard answer declines. Compare credit-04 and risk-04 to separate missing facts from uncertainty about a negative finding. Preserve abstention when evidence is weak.</div>
-<div class="line"><b>03 · FDE</b> Ask each desk which sources it relies on. Test preferred sources and a claim, date and link format against the unchanged integration. Measure time to verify the answer.</div>
+<div class="line"><b>02 · Answers</b> Review the six questions Linkup’s standard answer service declined. Compare credit-04 and risk-04 to separate missing facts from uncertainty about a negative finding. Let the assistant decline when evidence is weak.</div>
+<div class="line"><b>03 · FDE</b> Ask each desk which sources it relies on. Try showing the date and source beside each claim. Compare with the current assistant. Measure time to verify the answer.</div>
 <h2>How to tune recency for the fund</h2>
 <p>Let each desk set a preference for recency and trusted sources. Detect time cues in the question. An explicit date range takes precedence. If the intent is unclear, keep standard search and ask for dates when they affect the answer.</p>
 {table(["Intent","Proposed ranking rule","Failure to watch"],[
@@ -105,22 +105,22 @@ section:nth-child(3) td,section:last-child td,section:nth-child(3) th,section:la
 <h2>Which provider should we test first?</h2>
 {table(["Provider","News","Changing facts","Wrong¹","Cost / ask¹"],[recent_row(a) for a in [lk,pp,pa,'sonar-pro']])}
 <p class="small">¹ Wrong answers and mean cost cover the 25 changing questions. The 12 news questions are a subset. Search costs include Sonnet. Perplexity Agent writes its own answer.</p>
-<p>Test Perplexity Agent first where the fund accepts a finished answer. It matched Parallel on this slice at lower cost, with two wrong answers. If the fund requires its own model, test Parallel first. Perplexity Search keeps the model but costs more than Linkup standard on this slice.</p>
-<h2>What could one integration buy the fund?</h2>
+<p>Test Perplexity Agent first where the fund accepts a finished answer. Both got 23 of 25 right. Agent cost less but gave two wrong answers. Parallel gave none. If the fund requires its own model, test Parallel first. Perplexity Search keeps the model but costs more than Linkup standard on this slice.</p>
+<h2>How much could routing save?</h2>
 {table(["Provider for 25 changing questions","Right / 67","Wrong","$ / 10k"],[split(a) for a in [lk,pa,pp,'sonar-pro']])}
-<p>We simulated these combinations after the test. Linkup standard handled the other 42 questions. We used known labels, so the figures omit routing mistakes, integration costs and gateway fees. Parallel alone scored 62/67 at about $298 per 10,000. Its price is provisional.</p>
-<aside>The commercial case is one contract and less work for the fund to maintain multiple integrations. Ask whether the fund accepts approved upstream providers. If it requires one underlying provider, offer Linkup-only tuning instead.</aside>
+<p>We used the test labels to simulate perfect routing. Linkup standard handled the other 42 questions. These estimates exclude routing errors, integration costs and gateway fees. Parallel alone scored 62/67 at about $298 per 10,000. Its price is provisional.</p>
+<aside>The fund could maintain one integration and negotiate one contract. Ask whether the fund accepts approved upstream providers. If it requires one underlying provider, offer Linkup-only tuning instead.</aside>
 {end("FB-06 · Proposed product, not an available feature or a price quote. No query went through a gateway in this evaluation.")}
 {start(5,'Engineering decision')}
 <h1>What would justify building the gateway?</h1>
-<p>Approve an offline prototype first. Compare it with tuned Linkup and the best eligible single provider. The gateway earns a live trial only if it improves usable answers after routing errors and overhead.</p>
+<p>Approve an offline prototype first. Compare it with tuned Linkup and the best eligible single provider. Start a live trial only if staff get more usable answers and the added cost and delay fit the fund’s limits.</p>
 <h2>Routing policy for the prototype</h2>
 <div class="line"><b>1 · Check permissions</b> Apply the customer’s approved provider list, allowed data classes and answer format before scoring routes. Keep restricted requests on an authorized path. Block them if none exists.</div>
 <div class="line"><b>2 · Detect intent</b> Estimate the task, date window and confidence from the query. Use Linkup unless the query matches a verified exception. Keep uncertain cases on Linkup.</div>
 <div class="line"><b>3 · Choose one route</b> Send approved requests to one provider. Return the source, event date and provider. Keep search results separate from finished answers. If a call fails, follow the approved fallback or report the failure.</div>
 <h2>Who needs to sign off?</h2>
 {table(["Owner","Deliverable","Reason to stop"],[
-["FDE and evaluation","Blind replay on held-out requests. Measure errors by desk and route.","A gain disappears outside the original set."],
+["FDE and evaluation","Hide provider names. Score new requests by desk and route.","A gain disappears outside the original set."],
 ["Engineering","Measure end-to-end p95, failure rate and cost including retries.","Latency exceeds the fund’s limit."],
 ["Product and finance","Compare margin after upstream fees with a capped Linkup deep retry.","Neither option covers its costs."],
 ["Legal and security","Confirm resale rights, customer consent, retention and audit controls.","Any provider lacks approval."]])}

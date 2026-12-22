@@ -1,6 +1,6 @@
 # Dataset design
 
-`data/queries.jsonl`: 80 queries a ~200-person NY credit and multi-strategy fund would type into its internal assistant. One JSON object per line.
+I wrote 80 questions for a hypothetical New York credit and multi-strategy fund with about 200 employees. Each line in `data/queries.jsonl` contains one question. The design below describes the plan. Three questions lacked verified references and stayed out of the final scores.
 
 ## Coverage
 

@@ -142,25 +142,25 @@ def build(run_dir):
 <p class="by">Prepared by Linkup for the Head of Engineering</p>
 <h2>Executive summary</h2>
 <p class="lead">We recommend a three-week trial of Linkup standard in the fund’s existing assistant, starting with the technology team.</p>
-<p>The fund can keep its model and chat interface. We tested whether replacing Serper would give employees more complete answers.</p>
+<p>We changed the search provider and kept the same answer model and prompt. The fund could try Linkup without changing its chat interface.</p>
 <h3>Correct answers on the same {n} benchmark questions</h3>
 {bars(ids,[lk,sp])}
 <p>Linkup answered all {count(sp,ids)} questions Serper got right, plus {gain} more. The gain was 30 percentage points, with a 95% confidence interval of 19 to 40 points.</p>
 <h2>Key findings</h2>
 <div class="line"><b>Research quality</b> The largest gain came on questions that required several steps. Linkup answered 9 of 11 correctly and Serper answered one. On technology questions, the counts were 13 of 14 and 7 of 14.</div>
 <div class="line"><b>Recent events</b> Of 25 questions about facts that change within days or weeks, Linkup answered 16 correctly and Parallel answered 23. All nine Linkup misses fell in this group.</div>
-<div class="line"><b>Operating cost</b> At 10,000 questions, estimated API costs were ${cost*10000:.0f} for Linkup, ${money(sp)*10000:.0f} for Serper and ${rival*10000:.0f} for Parallel. The extra ${extra:.0f} over Serper sets a target for time savings before integration costs.</div>
+<div class="line"><b>Operating cost</b> At 10,000 questions, estimated API costs were ${cost*10000:.0f} for Linkup, ${money(sp)*10000:.0f} for Serper and ${rival*10000:.0f} for Parallel. Would fewer follow-up searches save ${extra:.0f} in staff time plus the cost of integration?</div>
 <h2>Recommendation</h2>
 <aside>Ask engineers to repeat a software comparison they did by hand. Record what they still need to look up. For desks that follow live events, we propose testing whether ranking recent primary sources higher improves the answers.</aside>
-<p>Overall accuracy did not clearly separate Linkup from Parallel or Perplexity. Choose the provider that gives employees the most usable answers within the fund’s error limit. If quality is close, use response time and total cost to decide.</p>
+<p>The test could not reliably distinguish the accuracy of the three shortlisted providers. Choose the provider that gives employees the most usable answers within the fund’s error limit. If quality is close, use response time and total cost to decide.</p>
 {end("Scope · One test on 22 December 2026. Linkup wrote the questions. Team and task results are exploratory. Parallel and Serper prices are provisional. The fund’s own model, traffic and employee preferences remain to be tested.")}
 {head(1,"Evaluation results")}
 <h1>What changed with Linkup?</h1>
 {stack(lk)}{stack(sp)}
-<p>Linkup retained all {count(sp,ids)} correct answers from Serper. Of the {gain} additional questions it got right, half had only a partial answer with Serper.</p>
+<p>The assistant kept all {count(sp,ids)} correct answers. On half of the {gain} questions it gained, the assistant had given a partial answer with Serper.</p>
 <h3>How Serper answered those {gain} questions</h3>
 {origins}
-<h2>What did the technology team’s questions reveal?</h2>
+<h2>Which software could the engineers shortlist?</h2>
 {bars(tech,[lk,sp])}
 <p class="small">Correct answers on {len(tech)} technology questions. We examined team results after the test.</p>
 {example("tech-14","The assistant named two projects with Serper. With Linkup, it listed five and identified the models each supported.")}
@@ -190,16 +190,16 @@ def build(run_dir):
 {head(3,"Provider selection")}
 <h1>How did the providers perform?</h1>
 {comparison}
-<p class="small">Overall accuracy did not clearly separate Linkup from Parallel or Perplexity. We found no clear difference in false claims in any of the three comparisons.</p>
+<p class="small">The test could not reliably distinguish the accuracy of the three shortlisted providers. We found no clear difference in false claims in any of the three comparisons.</p>
 <details><summary>How reliable are the results?</summary>
-<p>Linkup led Serper by 30 percentage points. The 95% interval runs from 19 to 40 points. A positive gap means Linkup had a higher rate. Higher accuracy is better. A higher wrong answer rate is worse.</p>{registered}
+<p>Linkup led Serper by 30 percentage points. The 95% interval runs from 19 to 40 points. Positive values mean Linkup scored higher on that measure. For wrong answers, lower is better.</p>{registered}
 <p>For unique correct answers, the first count belongs to Linkup and the second to the other provider. We used paired bootstrap intervals and exact McNemar tests with a Holm adjustment.</p></details>
 
 <p class="small">“Current” is the share of answers the judge rated up to date. “Authority” averages the share of links to approved or reference sites across answers with citations. We did not verify citation support. Times include answer generation.</p>
 <h2>How much does the mix of questions matter?</h2>
 <label>Fast-changing questions <output id="share">{len(fast)/n:.1%}</output><input id="mix" type="range" min="0" max="100" step="any" value="{100*len(fast)/n}"></label>
 <div id="rates" aria-live="polite">{preview}</div>
-<p class="small">Parallel answered {count(pa,fast)} of the {len(fast)} fast-changing questions correctly. Linkup answered {count(lk,fast)}. The estimate holds each provider’s accuracy within each group fixed.</p>
+<p class="small">Parallel answered {count(pa,fast)} of the {len(fast)} fast-changing questions correctly. Linkup answered {count(lk,fast)}. The slider changes how often each type of question comes up. It assumes the same accuracy within each group.</p>
 {example("tax-05","Linkup’s newest source was from July. The Parallel answer cited the OECD’s 30 October statement.")}
 <h2>What would the fund pay each month?</h2>
 <label>Questions per month <output id="volume">20,160</output><input type="range" min="0" max="100000" step="10" value="20160" id="vol"></label>
@@ -222,15 +222,15 @@ def build(run_dir):
 ["News and current credit events","standard","Verify the event date. Parallel led on news."],
 ["Missing figure","deep sourcedAnswer","Use only if the team accepts an answer written by Linkup."]])}
 <h2>How could Linkup tailor results for each desk?</h2>
-<p>We propose testing two ways to rank the results in your assistant. Each desk could name its preferred sources and decide how much recency matters. The wording of a question could override that preference.</p>
+<p>We propose a trial of custom ranking. Each desk could choose trusted sources and how much weight to give newer information. A date in the question would take priority.</p>
 <p>For “new sanctions this week,” give recent official notices more weight. For “latest filing,” keep the newest applicable filing even if it is months old. Show the event date and source link beside each claim.</p>
 <p class="small">We have not tested this ranking change. Compare it with standard search on unseen questions before enabling it.</p>
 <h2>Who reviews the answers each week?</h2>
 <div class="line"><b>Week 1 · Technology</b> Engineers connect Linkup and sample questions from each team’s search logs. Remove confidential details, agree on error limits and fix the settings before scoring.</div>
 <div class="line"><b>Week 2 · Review</b> Legal, Tax, Risk and HR review answers from Serper and the three candidates in random order. Hide provider names. Reviewers check citations and record follow-up time.</div>
-<div class="line"><b>Week 3 · Credit</b> Credit analysts verify recent events. Engineering rules out providers that exceed the error limit. Rank the rest by employee scores, then speed and cost.</div>
+<div class="line"><b>Week 3 · Credit</b> Credit analysts verify recent events. Engineering rules out providers that exceed the error limit. Rank the rest by how often staff could use the answer without another search. Break ties on speed and cost.</div>
 <aside>Choose Linkup if it meets the error limit and leads on usable answers. If quality is close, choose the lowest total cost at an acceptable speed. Keep Serper if the time saved cannot cover the switch.</aside>
-<p>At the test mix, Linkup cost ${extra/10000*n/gain:.3f} more than Serper per additional correct answer. Include integration costs when you compare that premium with the value of staff time saved.</p>
+<p>For this mix of questions, Linkup cost ${extra/10000*n/gain:.3f} more than Serper per additional correct answer. Include integration costs when you compare that premium with the value of staff time saved.</p>
 {end("Decision requested · Authorize the technology team to run the trial. In week three, ask Engineering for a recommendation and costs based on actual use.")}
 </main><script>const series={json.dumps(scenario)};</script>""" + SCRIPT
 

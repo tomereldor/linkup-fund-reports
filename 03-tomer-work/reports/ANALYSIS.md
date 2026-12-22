@@ -1,13 +1,13 @@
 # Analysis of the 22 Dec 2026 run
 
-Input for the writer of the final note. Every table names its source file. Run date 22 Dec 2026, 14 arms x 80 queries, 67 scored test rows.
+The evaluation covered 14 configurations and 80 questions. Each configuration received a score on the same 67 test questions. File paths refer to the original run.
 
-## Mismatches and warnings found (read first)
+## Where the run differed from the plan
 
 - **One row re-graded after the run.** credit-01 (Carvana total debt, a fast official_source credit row) was re-judged on all 14 arms on 22 Dec 2026 after one sentence was added to its reference answer (`data/VERIFICATION.md`, "Post-freeze amendment, 22 Dec 2026: credit-01"; `docs/METHOD.md`, "Post-freeze disclosures"). Grade changes: linkup-standard, parallel-basic and perplexity-search incorrect to correct; perplexity-routed not_attempted to incomplete. Every number in this file is from the re-graded `runs/2026-12-22/records.jsonl`; the earlier grades are in `runs/2026-12-22/pre-regrade-credit-01/`.
 - **No number mismatch.** Accuracy recomputed from `runs/2026-12-22/records.jsonl` matches `reports/summary.csv` for all 14 arms, and grades match `reports/results.csv` on all 1,120 rows.
-- **Latency does not follow `docs/METHOD.md`.** METHOD says latency is measured at concurrency 1. No latency pass exists (`runs/2026-12-22/latency/` is absent). Every latency figure is from the eval run at **concurrency 4** (`runs/2026-12-22/run_meta.json`; the report labels them "eval run").
-- **METHOD lists a Parallel Task API arm in Track B. No such arm ran.** Track B has 4 arms: linkup-answer-standard, linkup-answer-deep, sonar-pro, claude-websearch.
+- **Timing.** The plan called for a separate pass with one request at a time. We measured latency during the evaluation with four concurrent requests (`runs/2026-12-22/run_meta.json`).
+- **Track B.** The planned Parallel Task API test did not run. We tested linkup-answer-standard, linkup-answer-deep, sonar-pro and claude-websearch.
 - **The brief's router CI and the report agree:** linkup-routed vs linkup-standard is -12 pts, CI -22 to -1, McNemar p 0.06. The report's reading is "no clear difference" (it reads the p value), although the interval excludes zero.
 - **Judge-vs-human check is empty in the report:** `reports/results.html` says "labels/human.csv found, but no overlapping rows". The kappa in `docs/METHOD.md` (0.53 on 25 dev items) comes from an earlier run date, not from these records.
 
@@ -163,7 +163,7 @@ Whole test set, Linkup settings against each other (same source, `fundeval.repor
 | linkup-answer-standard | linkup-standard | 3 | 9 | -9 pts | -19 to +0 | 0.15 | no clear difference |
 | linkup-answer-deep | linkup-answer-standard | 9 | 1 | +12 pts | +3 to +21 | 0.02 | answer-deep ahead (exploratory, unadjusted) |
 
-- **What the data supports:** fast and standard search are interchangeable on accuracy in this run; **deep search results (`linkup-deep`) bought nothing** over standard at 3x the cost and about 5 s more search time. The one depth effect with a CI clear of zero is inside the answer product: answer-deep over answer-standard.
+- Fast and standard search showed no clear accuracy difference. Deep search cost about three times as much as standard and took about five seconds longer. Only the comparison between deep and standard in the answer service had an interval that excluded zero.
 - **What the data does not support:** a per-type routing table with measured gains. No per-type gap between Linkup settings clears the noise.
 - fast vs standard differ on 12 rows in both directions (5 and 7). That is the size of the row-level churn between two near-identical settings, and a floor for reading any small gap in this file.
 
@@ -287,7 +287,7 @@ Source: `reports/results.html` (paired rows), `runs/2026-12-22/records.jsonl` (f
 **What the evidence supports**
 
 - **The domain filter is where the loss sits.** It holds for all three vendors, and rows without a domain filter show no loss (33 vs 31 for Linkup).
-- **The router's domain picks were not off-target:** on all 30 rows the chosen domain matches a domain in that row's `gold_sources` (`data/queries.jsonl`). The loss came from restricting the search to that one site, not from picking the wrong site.
+- On all 30 questions, the router chose a domain listed in `gold_sources`. It also adjusted search depth and dates. This run cannot isolate the effect of restricting domains.
 - **Quick effort alone cost nothing:** 15 of 15 on quick rows without a domain filter, for all three vendors. For Linkup, quick means `fast`.
 - **Deep effort did not help:** on the 9 rows routed to deep, linkup-routed got 5, linkup-standard 6, and the linkup-deep arm 4.
 - **A date window without a domain filter looks harmless or helpful for Linkup** (5 vs 3 on 6 rows). Too few rows to claim.
@@ -297,7 +297,7 @@ Source: `reports/results.html` (paired rows), `runs/2026-12-22/records.jsonl` (f
 - Why a single-site search fails: the official site may be poorly indexed, or the answer may sit in a PDF or a page the vendor does not return well, while law-firm and news pages carry the same fact in plain text. Raw results were not opened, so this is untested.
 - An "include and boost" list of several domains might keep the gain in source quality without the loss. Not tested.
 - Row-level noise is real: on credit-08 the router sent the exact default settings, and linkup-routed was graded correct while linkup-standard was graded incomplete. One row, so no size estimate. It means part of any 3-to-11 split is chance.
-- The router prompt was tuned on the 10 dev rows only; a better prompt could change the result. Not tested.
+- The original analysis described tuning on ten development questions. The method records an untuned router. Check the prompt history before drawing conclusions about tuning.
 
 ## 6. linkup-answer-standard: 78% and 9% not attempted
 
@@ -418,7 +418,7 @@ Source: `reports/summary.csv`. $ per correct = total $ / correct answers. Costs 
 
 - **Linkup is on the Track A cost frontier** (fast and standard are the cheapest arms above 80%) **and off the Track A speed frontier** (parallel-basic's search is 1.1 s faster at p50 than linkup-standard: 752 ms vs 1,842 ms).
 - **linkup-deep is the one Linkup setting the data argues against:** 1 row below standard (57 vs 58 of 67), 3x the cost, 3.7x the search time.
-- **sonar-pro beats every arm on accuracy, cost and speed in this run.** Caveats: one run, an unadjusted comparison, its model is not a Sonar model (section 1), and it is an answer product, so it does not fit the fund's "own LLM calls a search tool" design. Only 79% of its answers cite any source, the lowest of the search arms (`reports/results.html`, "answers with citations").
+- **Perplexity Agent (`sonar-pro`)** had the highest observed accuracy and shortest median response time. At $0.0061 per question, it cost slightly more than Linkup standard answer ($0.0060) and more than the no-search baseline. It writes its own answers and cited sources in 79% of them. This comparison used one run without adjustment. Section 1 explains the model behind the label.
 - Total p50 for Track A arms sits in a 4.5 to 5.5 s band because the answerer takes about 3.5 s; search speed moves the total by about 1 s.
 
 ## 9. Sanity checks run
@@ -457,4 +457,4 @@ All on `runs/2026-12-22/records.jsonl` unless stated.
 - **Reference answers:** 27 run-day answers were researched on 22 Dec 2026 with Claude's web search; "none found" references (legal-05, risk-04) cannot be fully proven. I did not re-check any reference.
 - **The 67 queries are not the fund's own**, are US and English only, and their mix by type is not the fund's real mix.
 - **Not read:** `reports/head-of-eng-note.md`, `reports/user-guide.md`, `docs/DATASET.md`, `data/VERIFICATION.md`, `HARNESS.md`. Claims in those files were not cross-checked against this analysis.
-- **No Parallel Task API arm** ran in Track B, though `docs/METHOD.md` lists one.
+- The team omitted the planned Parallel Task API test from Track B.

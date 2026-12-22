@@ -1,6 +1,6 @@
 # Tomer’s evaluation work
 
-One run on 22 December 2026 covered 80 authored questions across six teams and 14 configurations. Ten development questions and three questions without verified references leave 67 scored test questions per configuration.
+I tested 14 configurations on 80 questions across six teams on 22 December 2026. I set aside ten for development and excluded three without verified references. That left 67 scored questions per configuration.
 
 | Review | Files |
 |---|---|

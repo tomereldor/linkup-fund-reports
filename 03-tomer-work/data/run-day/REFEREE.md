@@ -1,6 +1,6 @@
-# Referee decisions, run-day golds, 22 Dec 2026
+# Review of reference answers on 22 December 2026
 
-22 accept, 5 fix, 1 leave out. Final text and evidence: `data/run-day/golds-final.jsonl`.
+The reviewer accepted 22 answers, corrected five and excluded one. See [the final answers and evidence](golds-final.jsonl).
 
 "Consistency read only" means the referee compared the text with the researcher's cited evidence and the 21 Dec 2026 answer, and did not reopen the pages.
 

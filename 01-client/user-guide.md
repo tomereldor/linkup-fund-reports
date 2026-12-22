@@ -1,8 +1,8 @@
-# Getting better answers from web search
+# How to check a web answer
 
 Fund assistant pilot  •  22 December 2026
 
-Use **Standard** for research across documents. Ask for the facts you need, the date each fact applies to and a direct link to the evidence.
+Use **Standard** for research across documents. Ask for a date and a direct source link for each fact.
 
 ## Questions to try
 
@@ -17,7 +17,7 @@ Use **Standard** for research across documents. Ask for the facts you need, the 
 
 ## When the date matters
 
-Give a date range for news. For a filing, ask for the latest reporting period and the filing date. During the trial, flag cases where an older source displaced a newer one. Tell the team which official source you expected.
+Give a date range for news. For a filing, ask for the latest reporting period and the filing date. If the assistant cites an outdated source, send the team the newer official link.
 
 ## Choose a setting
 
@@ -29,10 +29,10 @@ Give a date range for news. For a filing, ask for the latest reporting period an
 
 **Check dates and units.** Confirm the effective date, reporting period, currency and scale. For a recent event, verify the publication date and event date separately.
 
-**Check negative answers.** In the benchmark, the assistant missed a new Exchange Online advisory. Check the official feed before relying on an all-clear.
+**Check “none found” answers.** In the benchmark, the assistant missed a new Exchange Online advisory. Check the official feed before relying on an all-clear.
 
-## Score the pilot answer
+## What to send the trial team
 
-Mark **correct**, **incomplete**, **wrong** or **declined**. Flag any material error, paste the public source that resolves it and record how long the follow-up took.
+Mark each answer **correct**, **incomplete**, **wrong** or **declined**. Flag any material error, paste the public source that resolves it and record how long the follow-up took.
 
 Keep client names, positions, private deal details and other confidential information out of web searches. Verify legal, sanctions and tax answers against primary sources before acting.

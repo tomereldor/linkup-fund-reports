@@ -1,6 +1,6 @@
-# Harness
+# How the evaluation runs
 
-Compares search APIs for the fund's internal assistant on `data/queries.jsonl` (80 queries).
+The harness sends the same 80 questions from `data/queries.jsonl` to each configuration. In Track A, one model writes answers from search results. In Track B, each service writes its own answer. Use `make dry-run` to try the workflow with mock providers.
 
 ```
 query ──► provider ──► raw JSON (cached) ──► normalize ──► Result[]  ──► fixed answerer ──► answer ─┐

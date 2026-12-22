@@ -1,16 +1,16 @@
 # Product feedback for Linkup engineering
 
-From the fund evaluation run of 22 Dec 2026: 67 scored test questions, one run, grades by one LLM judge (`claude-opus-5-5`). Every entry rests on `reports/ANALYSIS.md` and `runs/2026-12-22/records.jsonl`. Raw vendor responses were not opened, so every cause is a guess and is labelled as one. Counts include the re-grade of credit-01 on 22 Dec 2026 (`docs/METHOD.md`, "Post-freeze disclosures, 22 Dec 2026").
+One judge (`claude-opus-5-5`) graded 67 test questions on 22 December 2026. These notes use the [analysis](../03-tomer-work/reports/ANALYSIS.md) and saved records, including the revised credit-01 grade. See the [method](../03-tomer-work/docs/METHOD.md) for both scores. The engineering brief also examines four raw responses for tech-04. The causes below remain hypotheses.
 
-Severity: S1 blocks the deal, S2 hurts a query type, S3 friction.
+S1 could block the deal. S2 affects a type of question. S3 makes the product harder to use.
 
 | # | Issue | Severity | Evidence (test rows) |
 |---|---|---|---|
 | FB-01 | Recent items are missed | **S1** | 16 of 25 on fast-changing rows vs 42 of 42 on the rest |
 | FB-02 | `sourcedAnswer` standard declines too often | S2 | 6 of 67 declined vs 1 of 67 with the same search depth and a fixed answerer |
-| FB-03 | Searching one domain loses answers | S2 | 10 rows lost, 0 gained on 30 domain-filtered rows (29 with one domain, risk-14 with two) |
-| FB-04 | Few cited sources are primary | S2 | 22% authority share vs 47% and 48% |
-| FB-05 | `deep` is slow and adds no accuracy as search results | S3 | 57 vs 58 of 67 at 3x the cost; answer deep 20.1 s p50 |
+| FB-03 | Router accuracy fell on filtered questions | S2 | 10 rows lost, 0 gained on 30 domain-filtered rows (29 with one domain, risk-14 with two) |
+| FB-04 | Standard cited fewer approved or reference sites | S2 | 22% authority share vs 47% and 48% |
+| FB-05 | Deep search took longer without a clear accuracy gain | S3 | 57 vs 58 of 67 at 3x the cost; answer deep 20.1 s p50 |
 
 FB-01 to FB-05 are cuts made after the run; only 3 accuracy and 3 false-claim comparisons were registered.
 
@@ -32,23 +32,23 @@ FB-01 to FB-05 are cuts made after the run; only 3 accuracy and 3 false-claim co
 - **Not separated:** whether the answer step declined or the two API calls retrieved different pages.
 - **Suggested fix (guess):** when results are thin, state what was found and its date, and say "none found in the window" when that is the finding.
 
-### FB-03: Restricting the search to one domain loses answers
+### FB-03: The router missed ten answers on filtered questions
 - **Area:** API, filtering. **Setting:** `includeDomains` with one domain (two on risk-14), set by an LLM router.
 - **Actual:** on the 30 test rows with a domain set, linkup-routed got 17 right and linkup-standard 27: 10 lost, 0 gained, 8 declined. On the 37 rows with no domain set: 33 vs 31.
 - **Not a wrong-site problem:** on all 30 rows the chosen domain is in that row's `gold_sources`.
 - **Not Linkup only:** Perplexity lost 7 and gained 0, Parallel lost 6 and gained 0 on the same 30 rows.
 - **Rows:** risk-03 (fatf-gafi.org), tech-02 (aicpa-cima.com), tech-06 (github.com), credit-01, risk-05 and risk-15 (sec.gov) all turned into declines. risk-04 with a 7-day window plus treasury.gov returned 0 results.
-- **Upside seen:** the filter lifted authority share from 22% to 49%.
-- **Customer impact:** Compliance will ask for an allow-list of regulator sites. A strict single-site filter cost accuracy in this run.
+- Across all answers with citations, the mean share of links to approved or reference domains rose from 22% to 49% with routing.
+- **Next test:** Hold dates and depth fixed. Compare a strict domain filter with a preference for the same sites. The router changed several settings at once.
 - **Suggested fix (untested):** a "prefer these domains" mode that boosts without excluding, and a result count or warning when a filter leaves few results.
 
-### FB-04: Few cited sources are primary
+### FB-04: Standard search cited fewer approved or reference sites
 - **Area:** quality, source ranking. **Setting:** `searchResults`, no filters, answers written by a fixed model.
-- **Actual:** share of cited URLs on a regulator, court, .gov or issuer domain: `fast` 9%, `standard` 22%, `deep` 24%. Parallel basic 47%, Perplexity Search 48%. No interval was computed.
+- For each answer with citations, we measured the share of links to approved or reference domains. The averages were 9% for fast, 22% for standard, 24% for deep, 47% for Parallel basic and 48% for Perplexity Search. We did not calculate intervals or check whether each link supported the claim.
 - **Customer impact:** the fund's Legal, Tax and Risk users must open a primary source before acting.
 - **Suggested fix (guess):** rank official domains higher for regulatory and filing questions.
 
-### FB-05: `deep` is slow and adds no accuracy as search results
+### FB-05: Deep search took longer without a clear accuracy gain
 - **Area:** latency, pricing.
 - **Actual, `searchResults` deep:** 57 of 67 against 58 for `standard`, at $0.0689 vs $0.0233 per query and a search p50 of 6.8 s vs 1.8 s (p95 18.1 s). On multi-step rows: 7 vs 9 of 11.
 - **Actual, `sourcedAnswer` deep:** 60 of 67, level with Claude native search (60 of 67) at the same $0.055, with p50 20.1 s vs 7.1 s and p95 38.5 s vs 11.4 s.

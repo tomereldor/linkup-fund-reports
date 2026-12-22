@@ -4,7 +4,7 @@
 
 [Open the interactive client report](https://tomereldor.github.io/linkup-fund-reports/01-client/)　 ·　 [Read the engineering brief](https://tomereldor.github.io/linkup-fund-reports/02-linkup/)　 ·　 [User guide](https://tomereldor.github.io/linkup-fund-reports/01-client/user-guide.pdf)
 
-I’d start with a three-week trial of Linkup standard in the fund’s existing assistant. The first question for the technology team is whether a more complete answer saves a second search.
+I’d start with a three-week trial of Linkup standard in the fund’s existing assistant. Ask engineers to repeat a software comparison and record what they still have to look up.
 
 | Folder | What’s inside |
 |---|---|
@@ -18,4 +18,4 @@ The same model answered **58 of 67** questions correctly with Linkup standard an
 
 Parallel basic scored 62 and Perplexity Search scored 60. The planned tests found no clear difference between Linkup and either rival. All nine Linkup misses were on questions about fast-changing facts. The trial should test how often those questions occur at the fund.
 
-This public repository contains a curated snapshot of the exercise. The labels “client” and “internal” identify the intended readers. Both reports are public.
+Both reports are public. The [evaluation notes](03-tomer-work/) explain which results you can reproduce from these files.

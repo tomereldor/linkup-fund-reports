@@ -1,6 +1,6 @@
-# Gold verification, 2026-12-21
+# First check of reference answers, 21 December 2026
 
-Method: WebSearch restricted to primary domains (.gov, courts, issuer filings/newsroom, official docs). WebFetch was disabled, so evidence is what search results showed from those pages. Pre-edit backup: /private/tmp/claude-501/s/911713460626/scratchpad/queries.backup.jsonl (temporary).
+I limited WebSearch to government sites, courts, issuer filings, company announcements and official documentation. WebFetch was unavailable, so this first check relied on search excerpts. See [the run-day review](run-day/REFEREE.md) for later decisions.
 
 ## Summary
 

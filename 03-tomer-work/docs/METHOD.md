@@ -1,10 +1,10 @@
 # Evaluation method
 
-Written 2026-12-21. Updated 22 Dec 2026, before the `eval-freeze` tag; every change made that day is listed in "Limits and changes before the freeze". Corrected after the run on 22 Dec 2026 for facts that did not happen as planned; every correction is listed in "Post-freeze disclosures, 22 Dec 2026". No rule, metric definition or registered comparison changed. Dataset design lives in `docs/DATASET.md`. Results live in `reports/`.
+I wrote the plan on 21 December 2026 and updated it before the `eval-freeze` tag on 22 December. “Limits and changes before the freeze” lists those edits. “Post-freeze disclosures” explains where the run differed from the plan. The scoring rules, metrics and registered comparisons stayed the same. See [dataset design](DATASET.md) and [results](../reports/ANALYSIS.md).
 
-## Question we answer
+## What would the fund gain by switching search providers?
 
-**Which web search API should the fund put behind its internal assistant, and with which settings per query type?** Quality first, then latency, then cost.
+We compared providers and settings for each type of question. We ranked answer quality first, response time second and cost third.
 
 ## Two tracks
 
