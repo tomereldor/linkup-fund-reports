@@ -1,0 +1,137 @@
+{
+  "_note": "USD. Collected 2026-12-21 from web search snippets of vendor docs (WebFetch was disabled), so every entry carries verify=true until a human opens source_url and confirms. Units: per_call = USD per request; per_1k = USD per 1,000 requests; *_per_mtok = USD per million tokens. Linkup and Perplexity entries confirmed 2026-12-21; Parallel and Serper still verify=true.",
+  "prices": {
+    "linkup-fast": {
+      "per_call": 0.005,
+      "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+      "verify": false,
+      "note": "Confirmed 2026-12-21 in Linkup docs (pricing page + Search overview): searchResults $0.005 flash/fast/standard, $0.05 deep; sourcedAnswer $0.006 standard, $0.055 deep; price does not depend on result count"
+    },
+    "linkup-standard": {
+      "per_call": 0.005,
+      "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+      "verify": false,
+      "note": "Confirmed 2026-12-21 in Linkup docs (pricing page + Search overview): searchResults $0.005 flash/fast/standard, $0.05 deep; sourcedAnswer $0.006 standard, $0.055 deep; price does not depend on result count"
+    },
+    "linkup-deep": {
+      "per_call": 0.05,
+      "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+      "verify": false,
+      "note": "Confirmed 2026-12-21 in Linkup docs (pricing page + Search overview): searchResults $0.005 flash/fast/standard, $0.05 deep; sourcedAnswer $0.006 standard, $0.055 deep; price does not depend on result count"
+    },
+    "linkup-answer-standard": {
+      "per_call": 0.006,
+      "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+      "verify": false,
+      "note": "Confirmed 2026-12-21 in Linkup docs (pricing page + Search overview): searchResults $0.005 flash/fast/standard, $0.05 deep; sourcedAnswer $0.006 standard, $0.055 deep; price does not depend on result count"
+    },
+    "linkup-answer-deep": {
+      "per_call": 0.055,
+      "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+      "verify": false,
+      "note": "Confirmed 2026-12-21 in Linkup docs (pricing page + Search overview): searchResults $0.005 flash/fast/standard, $0.05 deep; sourcedAnswer $0.006 standard, $0.055 deep; price does not depend on result count"
+    },
+    "perplexity-search": {
+      "per_1k": 5.0,
+      "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing",
+      "verify": false,
+      "note": "Confirmed 2026-12-21 in Perplexity pricing docs: $5/1k requests (Fast Search $1/1k), one bill per request up to 5 queries. Product page shows $4/1k; docs taken as authoritative"
+    },
+    "perplexity-search-fast": {
+      "per_1k": 1.0,
+      "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing",
+      "verify": true,
+      "note": "Used by perplexity-routed when the router asks for quick. $1/1k per Perplexity pricing docs 2026-12-21; not yet billed live"
+    },
+    "parallel-basic": {
+      "per_1k": 5.0,
+      "source_url": "https://docs.parallel.ai/search/modes",
+      "verify": true,
+      "note": "VERIFY: figure from parallel.ai comparison pages: basic/advanced $5/1k incl. 10 results, extra results $1/1k"
+    },
+    "parallel-advanced": {
+      "per_1k": 5.0,
+      "source_url": "https://docs.parallel.ai/search/modes",
+      "verify": true,
+      "note": "VERIFY: same as basic per vendor pages"
+    },
+    "parallel-fast": {
+      "per_1k": 1.0,
+      "source_url": "https://docs.parallel.ai/search/modes",
+      "verify": true,
+      "note": "VERIFY: turbo/fast $1/1k"
+    },
+    "serper": {
+      "per_1k": 1.0,
+      "source_url": "https://serper.dev/",
+      "verify": true,
+      "note": "VERIFY: third-party sources only; $1/1k on the 50k pack down to $0.30/1k at 12.5M. Use the fund's actual contract rate"
+    },
+    "sonar-pro": {
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "per_1k": 6.0,
+      "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing",
+      "verify": true,
+      "note": "Agent API (default) returns usage.cost.total_cost, which replaces this estimate (live smoke 2026-12-21: $0.0025 and $0.0058 per query). Table figures only matter for PERPLEXITY_ANSWER_API=chat"
+    },
+    "parallel-task-base": {
+      "per_1k": 10.0,
+      "source_url": "https://docs.parallel.ai/getting-started/pricing",
+      "verify": true,
+      "note": "VERIFY: single vendor-comparison source"
+    },
+    "parallel-task-core": {
+      "per_1k": 25.0,
+      "source_url": "https://docs.parallel.ai/getting-started/pricing",
+      "verify": true,
+      "note": "VERIFY"
+    },
+    "claude-websearch": {
+      "model_key": "claude-sonnet-5-5",
+      "per_1k_searches": 10.0,
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+      "verify": false,
+      "note": "web search $10/1k searches plus model tokens (search results count as input tokens). Confirmed in Anthropic docs 2026-12-21"
+    },
+    "claude-sonnet-5-5": {
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0,
+      "source_url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "verify": false,
+      "note": "confirmed in Anthropic model comparison table 2026-12-21"
+    },
+    "claude-opus-5-5": {
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 20.0,
+      "source_url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "verify": false,
+      "note": "confirmed 2026-12-21"
+    },
+    "mock": {
+      "per_call": 0.001,
+      "source_url": "n/a",
+      "verify": false,
+      "note": "dry-run only"
+    },
+    "mock-noisy": {
+      "per_call": 0.0005,
+      "source_url": "n/a",
+      "verify": false,
+      "note": "dry-run only"
+    },
+    "mock-e2e": {
+      "per_call": 0.01,
+      "source_url": "n/a",
+      "verify": false,
+      "note": "dry-run only"
+    },
+    "mock-llm": {
+      "input_per_mtok": 1.0,
+      "output_per_mtok": 5.0,
+      "source_url": "n/a",
+      "verify": false,
+      "note": "dry-run only"
+    }
+  }
+}

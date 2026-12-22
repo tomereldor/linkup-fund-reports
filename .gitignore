@@ -1,0 +1,17 @@
+.venv/
+.env
+runs/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/label-plants/KEY-*
+labels/key.csv
+
+# local, not part of the experiment
+.DS_Store
+.claude/
+# label working files: labels/human.csv holds everything kappa needs
+labels/key.csv
+labels/agent.csv
+labels/provenance.csv
+labels/sheet.with-agent-grades-*.csv

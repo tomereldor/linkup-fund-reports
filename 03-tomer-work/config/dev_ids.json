@@ -1,0 +1,4 @@
+{
+  "_note": "Rows used to tune the judge and the router (CLAUDE.md, Run rules). The report's headline leaves them out.",
+  "dev": ["credit-11", "hr-01", "legal-04", "legal-08", "legal-15", "risk-13", "tax-01", "tax-04", "tax-10", "tech-08"]
+}

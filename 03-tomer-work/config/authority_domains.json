@@ -1,0 +1,13 @@
+{
+  "_note": "Default authority list for source_quality. A cited URL counts as authoritative if its host is (or is a subdomain of) an entry, or it ends with a suffix in 'suffixes'. Each query's gold_sources are added on top at scoring time. Edit freely; the report states which list was used.",
+  "suffixes": [".gov", ".mil", ".gov.uk", ".europa.eu", ".gc.ca", ".gov.au"],
+  "domains": [
+    "sec.gov", "federalregister.gov", "ecfr.gov", "regulations.gov", "congress.gov", "govinfo.gov",
+    "treasury.gov", "irs.gov", "federalreserve.gov", "fdic.gov", "occ.gov", "cftc.gov", "ftc.gov", "dol.gov", "justice.gov", "ofac.treasury.gov",
+    "finra.org", "nfa.futures.org", "msrb.org", "fasb.org", "pcaobus.org", "aicpa-cima.com", "iosco.org", "bis.org", "fsb.org", "oecd.org",
+    "supremecourt.gov", "uscourts.gov", "courtlistener.com", "law.cornell.edu", "nycourts.gov",
+    "fca.org.uk", "bankofengland.co.uk", "legislation.gov.uk", "esma.europa.eu", "eur-lex.europa.eu", "ecb.europa.eu", "eba.europa.eu",
+    "nist.gov", "cisa.gov", "nvd.nist.gov", "cve.org",
+    "ny.gov", "dfs.ny.gov", "delaware.gov"
+  ]
+}

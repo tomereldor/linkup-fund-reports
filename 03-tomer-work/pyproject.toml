@@ -1,0 +1,14 @@
+[project]
+name = "fundeval"
+version = "0.1.0"
+description = "Fair comparison harness for search APIs behind a fund's internal assistant"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "anthropic>=0.70"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
